@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keana's Movie Randomizer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #541111; /* Keana's color */
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 430px; /* iPhone width */
+      background: #6b1a1a;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    #movieList {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-bottom: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #541111;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎬 Keana's Movie Picker</h1>
+    <p>Add movies below (comma‑separated):</p>
+    <input id="movieList" type="text" placeholder="Ex: Barbie, Titanic, The Notebook" />
+
+    <button onclick="randomMovie()">Randomize Movie</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function randomMovie() {
+      const list = document.getElementById("movieList").value;
+      if (!list.trim()) {
+        document.getElementById("result").innerText = "Please enter at least one movie";
+        return;
+      }
+
+      const movies = list.split(',').map(m => m.trim()).filter(m => m.length > 0);
+      const pick = movies[Math.floor(Math.random() * movies.length)];
+      document.getElementById("result").innerText = "🎥 Your movie: " + pick;
+    }
+  </script>
+</body>
+</html>
